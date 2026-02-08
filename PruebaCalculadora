@@ -1,0 +1,63 @@
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+public class PruebaCalculadora {
+
+    @Test
+    @DisplayName("Comprobamos que el constructor por defecto inicializa n1 y n2 a 0")
+    void TestConstructor() {
+        Calculadora c = new Calculadora();
+        assertEquals(0,c.getN1());
+        assertEquals(0,c.getN2());
+    }
+
+    @Test
+    @DisplayName("Comprobamos que el constructor con parámetros asigna los valores correctamente")
+    void TestConstructorParametros() {
+        Calculadora c = new Calculadora(1, 2);
+        assertEquals(1,c.getN1());
+        assertEquals(2,c.getN2());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el funcinamiento del método sumar")
+    void TestSumar() {
+        Calculadora c = new Calculadora(1, 1);
+        assertEquals(2,c.sumar());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el funcionamiento del método restar")
+    void TestRestar() {
+        Calculadora c = new Calculadora(1, 1);
+        assertEquals(0,c.restar());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el funcionamiento del método multiplicar")
+    void TestMultiplicar() {
+        Calculadora c = new Calculadora(2, 2);
+        assertEquals(4,c.multiplicar());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el comportamiento de la división primero entre cero")
+    void TestDividirPorCero() {
+        Calculadora c = new Calculadora(8, 0);
+        assertEquals(0,c.dividir());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el funcionamiento del método dividir con valores validos")
+    void TestDividirBien() {
+        Calculadora c = new Calculadora(8, 2);
+        assertEquals(4,c.dividir());
+    }
+
+    @Test
+    @DisplayName("Comprobamos el funcionamiento del método potencia")
+    void TestPotencia() {
+        Calculadora c = new Calculadora(2, 3);
+        assertEquals(8,c.potencia());
+    }
+}
